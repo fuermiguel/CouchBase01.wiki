@@ -11,6 +11,6 @@
         exclude 'META-INF/NOTICE'
     }
 
-Añadimos esto también
+Añadimos las dependencias de la base de datos:
 
     compile 'com.couchbase.lite:couchbase-lite-android:1.4.0'
