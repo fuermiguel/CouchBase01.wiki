@@ -16,3 +16,7 @@ Se excluyen ciertos archivos para evitar conflictos.
 Añadimos las dependencias de la base de datos:
 
     compile 'com.couchbase.lite:couchbase-lite-android:1.4.0'
+
+Referencias:
+
+[Usando Gradle](https://developer.couchbase.com/documentation/mobile/1.4/installation/android/index.html?language=ios)
