@@ -1,5 +1,8 @@
 ## Configuración de Gradle
 
+
+![gradle](http://static.couchbaseinc.hosting.ca.onehippo.com/images/mobile/1.4/20170330-182359/android-build-gradle.png)
+
     // workaround for "duplicate files during packaging of APK" issue
     // see https://groups.google.com/d/msg/adt-dev/bl5Rc4Szpzg/wC8cylTWuIEJ
     packagingOptions {
