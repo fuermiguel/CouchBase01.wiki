@@ -13,7 +13,7 @@ Una base de datos tiene los siguientes elementos:
 
 ##  Bajando Una base de datos remota
 
-Amenudo queremos crear una clonación de una base de datos al dispositivo local. Para hacer esto simplemente creamos una bases de datos bacia, entonces comenzamos una pull replication que bajrá la base de datos remota. La replicación es asíncrona.
+A menudo queremos crear una clonación de una base de datos al dispositivo local. Para hacer esto simplemente creamos una bases de datos bacia, entonces comenzamos una pull replication que bajrá la base de datos remota. La replicación es asíncrona.
 **Nota**: Es posible, bloquear hasta que la replicación esté completa. 
 
 ##  Instalando una base de datos previamente creada.
