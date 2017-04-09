@@ -22,6 +22,10 @@ Si la app necesita sincronizar gran cantidad de datos inicialmente, pero despué
 
 A continuación, necesitamos encontrar los archivos de la base de datos. La ubicación de estos está determinada por la instancia Manager; Están en un directorio llamado **CouchbaseLite** cuya ubicación predeterminada es específica de la plataforma. (En iOS y Mac OS, está en el directorio de soporte de aplicaciones.) El archivo de base de datos principal tiene una extensión **.cblite**. Si su base de datos tiene archivos adjuntos, también necesita el directorio **"databasename attachments"** que está en la misma ubicación que él.
 
+En Android la ubicación es la siguiente:
+
+    /data/data/nombre_paquete/files
+
 Referencias:
 
 [https://developer.couchbase.com/documentation/mobile/current/guides/couchbase-lite/native-api/database/index.html?language=android](https://developer.couchbase.com/documentation/mobile/current/guides/couchbase-lite/native-api/database/index.html?language=android)
