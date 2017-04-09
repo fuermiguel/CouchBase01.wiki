@@ -10,3 +10,12 @@ Una base de datos tiene los siguientes elementos:
 -  **Views**. Cada view tiene un unico nombre, y a persistent index as well as map and reduce functions.
 -  **Filter functions**. Estas son usadas para replicar subconjuntos de documentos.
 -  **Replications** Cada replication especifica una base de datos remota para sincronizar documentos hacia o desde ella, y otros parámetros.
+
+##  Bajando Una base de datos remota
+
+Amenudo queremos crear una clonación de una base de datos al dispositivo local. Para hacer esto simplemente creamos una bases de datos bacia, entonces comenzamos una pull replication que bajrá la base de datos remota. La replicación es asíncrona.
+**Nota**: Es posible, bloquear hasta que la replicación esté completa. 
+
+##  Instalando una base de datos previamente creada.
+
+Si la app necesita sincronizar gran cantidad de datos inicialmente, pero después no varía mucho, puede ser más eficiente unir una base de datos a la aplicación e instalarla la primera vez que se ejecuta. Si alguno de los contenidos cambia en el servidor después de haberla creado, la primera repliación que se haga descargará los nuevos datos. Para utilizar una base de datos previamente creada, debe configurar la base de datos, crear la base de datos en su paquete de aplicaciones como un recurso e instalar la base de datos durante el inicio.   
