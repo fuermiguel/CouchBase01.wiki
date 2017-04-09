@@ -19,3 +19,7 @@ A menudo queremos crear una clonación de una base de datos al dispositivo local
 ##  Instalando una base de datos previamente creada.
 
 Si la app necesita sincronizar gran cantidad de datos inicialmente, pero después no varía mucho, puede ser más eficiente unir una base de datos a la aplicación e instalarla la primera vez que se ejecuta. Si alguno de los contenidos cambia en el servidor después de haberla creado, la primera replications que se haga descargará los nuevos datos. Para utilizar una base de datos previamente creada, se debe configurar la base de datos, crear la base de datos en su paquete de aplicaciones como un recurso e instalar la base de datos durante el inicio.   
+
+Referencias:
+
+[https://developer.couchbase.com/documentation/mobile/current/guides/couchbase-lite/native-api/database/index.html?language=android](https://developer.couchbase.com/documentation/mobile/current/guides/couchbase-lite/native-api/database/index.html?language=android)
