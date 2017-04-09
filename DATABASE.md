@@ -20,6 +20,8 @@ A menudo queremos crear una clonación de una base de datos al dispositivo local
 
 Si la app necesita sincronizar gran cantidad de datos inicialmente, pero después no varía mucho, puede ser más eficiente unir una base de datos a la aplicación e instalarla la primera vez que se ejecuta. Si alguno de los contenidos cambia en el servidor después de haberla creado, la primera replications que se haga descargará los nuevos datos. Para utilizar una base de datos previamente creada, se debe configurar la base de datos, crear la base de datos en su paquete de aplicaciones como un recurso e instalar la base de datos durante el inicio.   
 
+A continuación, necesitamos encontrar los archivos de la base de datos. La ubicación de estos está determinada por la instancia Manager; Están en un directorio llamado **CouchbaseLite** cuya ubicación predeterminada es específica de la plataforma. (En iOS y Mac OS, está en el directorio de soporte de aplicaciones.) El archivo de base de datos principal tiene una extensión **.cblite**. Si su base de datos tiene archivos adjuntos, también necesita el directorio **"databasename attachments"** que está en la misma ubicación que él.
+
 Referencias:
 
 [https://developer.couchbase.com/documentation/mobile/current/guides/couchbase-lite/native-api/database/index.html?language=android](https://developer.couchbase.com/documentation/mobile/current/guides/couchbase-lite/native-api/database/index.html?language=android)
