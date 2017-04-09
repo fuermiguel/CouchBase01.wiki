@@ -8,4 +8,5 @@
         exclude 'META-INF/NOTICE'
     }
 
+Añadimos esto también
     compile 'com.couchbase.lite:couchbase-lite-android:1.4.0'
