@@ -55,6 +55,22 @@ Hay que activar el puerto de la siguiente manera:
 
 Ahora podemos acceder la base de datos via <code>http://localhost:5984/nombre_base_de_datos</code>
 
+##  Motores de almacenamiento
+
+Hay dos motores de almacenamiento disponibles con Couchbse Lite: SQLite y ForestDB. En el caso de SOLite, usará el sistema de dependencias ya disponible en la mayoría de las plataformas(IOS,Android,Windows..). Para usar ForestDB, el projecto dbe incluir la dependencia adecuada.
+
+ForestDB es una libreria de persistencia key-value, es un keyvalue-map donde las keys y values son binarios blobs.
+
+    dependencies {
+    compile 'com.couchbase.lite:couchbase-lite-android:+'
+    compile 'com.couchbase.lite:couchbase-lite-android-forestdb:+'
+    }
+
+##  Notificaciones de la base de datos
+
+Se pueden registrar notificaciones cuando los documentos son añadiddos/actualizados/borrados desde la base de datos. En la práctica, las aplicaciones no las utilizan tanto como las consultas en vivo y las notificaciones de cambio de documentos. Puede usarse para una notificación ligera de cambios en la base de datos. Las notificaciones se producen cuando la transacción se a completado y no inmediatemente.
+
+
 
 
 
