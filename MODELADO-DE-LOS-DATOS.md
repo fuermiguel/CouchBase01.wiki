@@ -34,7 +34,13 @@ Hay dos maneras de afrontar estas relaciones:
 
 Esto se discute en 
 
+Nuestros archivos Json quedarían de la siguiente manera:
 
+Proyecto:
+![jsonProyecto](https://github.com/fuermiguel/Imagenes/blob/master/proyecto01.PNG)
+
+Factura:
+![jsonFactura](https://github.com/fuermiguel/Imagenes/blob/master/factura01.PNG)
 
 
 
