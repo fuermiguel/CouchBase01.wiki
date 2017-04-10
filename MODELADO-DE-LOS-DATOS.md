@@ -12,17 +12,29 @@ En Couchbase Mobile se almacenan los datose en documentos y no en tablas y filas
 
 Mostramos en el recuadro un ejemplo de formato JSON:
 
+Cliente:
 ![jsonCliente](https://github.com/fuermiguel/Imagenes/blob/master/jsonCliente.PNG)
 
+Proyecto:
 ![jsonProyecto](https://github.com/fuermiguel/Imagenes/blob/master/jsonProyecto.PNG)
 
-<table style="width:100%">
-<tr>
-<th>
+**Nota**: Usamos propiedad "type" para almacenar el tipo de entidad en cada documento.
+Formato para tiempo será el ISO-8601 format(YYYY-MM-DDThh:mm:ssZ)
+El ID del documento puede ser predefinido por la aplicación o automaticamente generado por la base de datos.
 
-</th>
+## Relaciones entre entidades
 
-</th>
-</tr>
-</table> 
+En nuestro caso tenemos las siguientes relaciones:
+-  Uno a muchos entre cliente y proyecto.
+-  Uno a muchos entre proyecto y facturas.
+
+Hay dos maneras de afrontar estas relaciones:
+-  Por referencia : colocamos una referencia dentro del documento, al estilo referencial;
+-  Por inclusión : incluimos la información en el documento.
+
+Esto se discute en 
+
+
+
+
 
