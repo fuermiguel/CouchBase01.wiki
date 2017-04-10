@@ -53,7 +53,7 @@ La manera de hacerlo se describe a continuación:
 
     "_attachments":{"photo":{...}}
 
-**Nota**: todos los campos que comienzan con "_" son especificos de Couchbase (ejemplo: <code>_id</code>,</code>_attachments<code>).
+**Nota**: todos los campos que comienzan con "_" son especificos de Couchbase (ejemplo: <code>_id</code>,<code>_attachments</code>).
 
 
 
