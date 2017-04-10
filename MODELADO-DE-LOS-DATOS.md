@@ -18,13 +18,13 @@ Mostramos en el recuadro un ejemplo de formato JSON:
 <th>
 <code><p align="left">
 {
-  "cif": "42860010q",</br>
-  "nombre": "Miguel",</br>
-  "telefono fijo": "928000000",</br>
-  "telefono movil": "637000000",</br>
-  "apellidos": "Gonzalez Canales",</br>
-  "direccion": "Benito Perez Galdós",</br>
-  "type" : "cliente-proyecto"</br>
+  "cif": "42860010q",<br>
+  "nombre": "Miguel",<br>
+  "telefono fijo": "928000000",<br>
+  "telefono movil": "637000000",<br>
+  "apellidos": "Gonzalez Canales",<br>
+  "direccion": "Benito Perez Galdós",<br>
+  "type" : "cliente-proyecto"<br>
 }
 </p></code>
 </th>
