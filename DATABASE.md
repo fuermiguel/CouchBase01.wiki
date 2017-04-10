@@ -38,6 +38,8 @@ Aquitectura del sistema Couchbase.
 
 ![database listener](https://github.com/fuermiguel/Imagenes/blob/master/diagrams.002-650x366.png)
 
+Observar que una base de datos puede comunicarse directamente con otra base de datos con un oyente, en lugar de tener que utilizar el servidor como intermediario.
+
 Añadimos las siguientes lineas al código.
 
     Credentials credentials = new Credentials(null, null);
