@@ -14,7 +14,7 @@ Ejemplo de indexar la entidad Cliente:
         //1 Si no existe se crea
         View view = database.getView("app/clientes");
         if (view.getMap() == null){
-            //2si no tiene un mapping crea uno
+            //2 si no tiene un mapping crea uno
             view.setMap(new Mapper() {
                 @Override
                 //3 llamamos a map por cada documento de la base de datos
