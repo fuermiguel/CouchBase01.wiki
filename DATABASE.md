@@ -26,6 +26,16 @@ En Android la ubicación es la siguiente:
 
     /data/data/nombre_paquete/files
 
+##  Database Listener
+
+Una vez que la base de datos está inicializada hay que comprobar que funciona correctamente. El Database Listener es un componente que nos provee de un punto de entrada HTTP a la base de datos. Este componente es opcional y es a menudo usado para las siguientes funciones.
+
+-  Debugging.
+-  Peer-to-peer.
+-  Hybrid development.
+
+![database listener](https://github.com/fuermiguel/Imagenes/blob/master/diagrams.002-650x366.png)
+
 Referencias:
 
 [https://developer.couchbase.com/documentation/mobile/current/guides/couchbase-lite/native-api/database/index.html?language=android](https://developer.couchbase.com/documentation/mobile/current/guides/couchbase-lite/native-api/database/index.html?language=android)
