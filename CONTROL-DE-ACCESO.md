@@ -39,5 +39,4 @@ Para un usuario se haría de la siguiente manera.
     => requireUser("usuario")
 
 Referencias:
-
-[security](https://developer.couchbase.com/documentation/mobile/1.4/training/design/security/index.html?language=ios)
+[https://developer.couchbase.com/documentation/mobile/1.4/training/design/security/index.html?language=ios](https://developer.couchbase.com/documentation/mobile/1.4/training/design/security/index.html?language=ios)
