@@ -13,9 +13,11 @@ En Couchbase Mobile se almacenan los datose en documentos y no en tablas y filas
 Mostramos en el recuadro un ejemplo de formato JSON:
 
 Cliente:
+
 ![jsonCliente](https://github.com/fuermiguel/Imagenes/blob/master/jsonCliente.PNG)
 
 Proyecto:
+
 ![jsonProyecto](https://github.com/fuermiguel/Imagenes/blob/master/jsonProyecto.PNG)
 
 **Nota**: Usamos propiedad "type" para almacenar el tipo de entidad en cada documento.
@@ -37,9 +39,11 @@ Esto se discute en
 Nuestros archivos Json quedarían de la siguiente manera:
 
 Proyecto:
+
 ![jsonProyecto](https://github.com/fuermiguel/Imagenes/blob/master/proyecto01.PNG)
 
 Factura:
+
 ![jsonFactura](https://github.com/fuermiguel/Imagenes/blob/master/factura01.PNG)
 
 
