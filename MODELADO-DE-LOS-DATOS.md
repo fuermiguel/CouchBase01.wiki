@@ -12,31 +12,14 @@ En Couchbase Mobile se almacenan los datose en documentos y no en tablas y filas
 
 Mostramos en el recuadro un ejemplo de formato JSON:
 
-
 <table style="width:100%">
 <tr>
 <th>
-<p>
-{
-  "cif": "42860010q",<br>
-  "nombre": "Miguel",<br>
-  "telefono fijo": "928000000",<br>
-  "telefono movil": "637000000",<br>
-  "apellidos": "Gonzalez Canales",<br>
-  "direccion": "Benito Perez Galdós",<br>
-  "type" : "cliente-proyecto"<br>
-}
+![jsonCliente](https://github.com/fuermiguel/Imagenes/blob/master/jsonCliente.PNG)
 </p>
 </th>
 <th>
-<code>
-{
- "id_proyecto" : "00001",
- "tipo_proyecto " : "",
- "direccion_proyecto " : "Benito Perez Galdós",
- "type" : "proyecto"
-}
-</code>
+![jsonProyecto](https://github.com/fuermiguel/Imagenes/blob/master/jsonProyecto.PNG)
 </th>
 </tr>
 </table> 
