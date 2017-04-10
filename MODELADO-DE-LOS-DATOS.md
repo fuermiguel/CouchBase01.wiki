@@ -15,7 +15,8 @@ Mostramos en el recuadro un ejemplo de formato JSON:
 
 <table style="width:100%">
 <tr>
-<th style="text-align:left"><pre>
+<th>
+<code>
 {
   "cif": "42860010q",
   "nombre": "Miguel",
@@ -24,15 +25,19 @@ Mostramos en el recuadro un ejemplo de formato JSON:
   "apellidos": "Gonzalez Canales",
   "direccion": "Benito Perez Galdós",
   "type" : "cliente-proyecto"
-}</pre></th>
-<th><pre>
+}
+</code>
+</th>
+<th>
+<code>
 {
  "id_proyecto" : "00001",
  "tipo_proyecto " : "",
  "direccion_proyecto " : "Benito Perez Galdós",
  "type" : "proyecto"
 }
-</pre></th>
+</code>
+</th>
 </tr>
 </table> 
 
