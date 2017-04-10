@@ -13,11 +13,11 @@ Cada elemento en una base de datos va a través del ciclo  CRUD básico.
 
 Podemos usar la consola web para editar y crear documentos JSON. Para acceder a documentos unsado la consola web:
 
-1  Nos logeamos en el servidor con username(Administrator) y password(password) por defecto.
-2  Una vez logeado, vamos a la sección Data Buckets.
-3  Click en el botón Documents del default buckets.
-4  Para recuperar un documento, escribir el ID del documento y hacer click en ID de búsqueda. A continuación, se abrirá la página de edición del documento.
-5  Para crear un nuevo documento, volvemos a la sección Documents y hacemos click en Ceate Document.
+  1  Nos logeamos en el servidor con username(Administrator) y password(password) por defecto.
+  2  Una vez logeado, vamos a la sección Data Buckets.
+  3  Click en el botón Documents del default buckets.
+  4  Para recuperar un documento, escribir el ID del documento y hacer click en ID de búsqueda. A continuación, se abrirá la página de edición del documento.
+  5  Para crear un nuevo documento, volvemos a la sección Documents y hacemos click en Ceate Document.
 
 Referencias:
 
