@@ -59,4 +59,5 @@ Ahora podemos acceder la base de datos via http://localhost:5984/nombre_base_de_
 Referencias:
 
 [https://developer.couchbase.com/documentation/mobile/current/guides/couchbase-lite/native-api/database/index.html?language=android](https://developer.couchbase.com/documentation/mobile/current/guides/couchbase-lite/native-api/database/index.html?language=android)
+
 [https://www.raywenderlich.com/134752/couchbase-tutorial-android](https://www.raywenderlich.com/134752/couchbase-tutorial-android)
