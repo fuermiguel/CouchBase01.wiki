@@ -51,7 +51,7 @@ Hay que activar el puerto de la siguiente manera:
 
     abd forward tcp:5984 tcp:5984
 
-Ahora podemos acceder la base de datos via http://localhost:5984/nombre_base_de_datos
+Ahora podemos acceder la base de datos via "http://localhost:5984/nombre_base_de_datos"
 
 
 
