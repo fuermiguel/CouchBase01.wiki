@@ -16,7 +16,6 @@ Mostramos en el recuadro un ejemplo de formato JSON:
 <tr>
 <th>
 ![jsonCliente](https://github.com/fuermiguel/Imagenes/blob/master/jsonCliente.PNG)
-</p>
 </th>
 <th>
 ![jsonProyecto](https://github.com/fuermiguel/Imagenes/blob/master/jsonProyecto.PNG)
