@@ -34,8 +34,29 @@ Una vez que la base de datos está inicializada hay que comprobar que funciona c
 -  Peer-to-peer.
 -  Hybrid development.
 
+Aquitectura del sistema Couchbase.
+
 ![database listener](https://github.com/fuermiguel/Imagenes/blob/master/diagrams.002-650x366.png)
+
+Añadimos las siguientes lineas al código.
+
+    Credentials credentials = new Credentials(null, null);
+    LiteListener liteListener = new LiteListener(manager, 5984, credentials);
+ 
+    Thread thread = new Thread(liteListener);
+    thread.start();
+
+Este código crea un database listener en el puerto 5984 y inicia un hilo nuevo.
+Hay que activar el puerto de la siguiente manera:
+
+    abd forward tcp:5984 tcp:5984
+
+Ahora podemos acceder la base de datos via http://localhost:5984/nombre_base_de_datos
+
+
+
 
 Referencias:
 
 [https://developer.couchbase.com/documentation/mobile/current/guides/couchbase-lite/native-api/database/index.html?language=android](https://developer.couchbase.com/documentation/mobile/current/guides/couchbase-lite/native-api/database/index.html?language=android)
+[https://www.raywenderlich.com/134752/couchbase-tutorial-android](https://www.raywenderlich.com/134752/couchbase-tutorial-android)
