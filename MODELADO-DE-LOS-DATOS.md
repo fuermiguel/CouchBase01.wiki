@@ -46,5 +46,15 @@ Factura:
 
 ![jsonFactura](https://github.com/fuermiguel/Imagenes/blob/master/factura01.PNG)
 
+##  archivos adjuntos
+
+Los adjuntos también son almacenados a disco y sincronizados con el documento. 
+La manera de hacerlo se describe a continuación:
+
+    "_attachments":{"photo":{...}}
+
+**Nota**: todos los campos que comienzan con "_" son especificos de Couchbase (ejemplo: <code>_id</code>,</code>_attachments<code>).
+
+
 
 
