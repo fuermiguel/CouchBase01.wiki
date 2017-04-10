@@ -16,7 +16,7 @@ Mostramos en el recuadro un ejemplo de formato JSON:
 <table style="width:100%">
 <tr>
 <th>
-<code><pre>
+<code><pre align="left">
 {
   "cif": "42860010q",
   "nombre": "Miguel",
