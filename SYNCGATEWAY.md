@@ -1,2 +1,53 @@
 ##  SyncGateway
 
+Instalarlo en local o en la nube. Usa puertos especificos para la comunicación con el mundo exterior, mayoritariamente CouchLite databases replica a y desde Sync Gateway. 
+
+<table>
+<tr>
+<th>Puerto</th>
+<th>Descripción</th>
+</tr>
+<tr>
+<td>4984</td>
+<td>Puerto público externo HTTP usado para la replicación con la base de datos y acceso de otras aplicaciones a la API REST de internet.</td>
+</tr>
+<tr>
+<td>4985</td>
+<td>Puerto restringido interno HTTP para administración e inicio de tareas administrativas.</td>
+</tr>
+</table>
+
+Para instalarlo en Windows, descargamos el archivo y lo ejecutamos.
+
+    couchbase-sync-gateway-community_1.4.0-2_x86_64.exe
+
+Cuando la instalación se completa sync gateway se instala como un servicio pero está parado por defecto.
+
+Lo iniciamos desde el panel de servicios de windows.
+
+###  Como conectar Sync Gateway al Couchbase Server
+
+-  Descargar e instalar Couchbae Server.
+-  Abrir la consola de Couchbase Server en http://localhost:8091.
+-  En la barra de herramientas seleccionar la pestaña **Data Buckets** y pulsar el botón **Create New Data Bucket**.
+-  Creamos un nuevo Data Bucket.
+-  Especificamos los datos de configuración.
+
+    <div>
+<pre>
+{
+    "log": ["*"],
+    "databases": {
+        "db": {
+            "server": "http://localhost:8091",
+            "bucket": "mobile_bucket",
+            "users": { "GUEST": { "disabled": false, "admin_channels": ["*"] } }
+        }
+    }
+}
+</pre>
+    </div>
+
+Referencias:
+
+                      
