@@ -10,3 +10,8 @@ A esto hay que sumarle que, en todo momento, el usuario va a tener una copia de 
 
 Para conseguir sincronizar los datos, Couchbase se apoya en Sync Gateway, otro de sus productos, un componente que está en constante comunicación entre los diferentes dispositivos y el servidor Couchbase Server del cual debe obtener la información.
 
+![arquitectura Couchbase](https://github.com/fuermiguel/Imagenes/blob/master/couchbase-mobile.jpg)
+Referencias:
+
+[https://www.paradigmadigital.com/techbiz/la-base-datos-nosql-movil-necesita/](https://www.paradigmadigital.com/techbiz/la-base-datos-nosql-movil-necesita/)
+
