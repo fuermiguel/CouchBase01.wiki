@@ -52,4 +52,6 @@ Lo iniciamos desde el panel de servicios de windows.
 
 Referencias:
 
+[https://developer.couchbase.com/documentation/mobile/1.4/installation/sync-gateway/index.html?language=ios](https://developer.couchbase.com/documentation/mobile/1.4/installation/sync-gateway/index.html?language=ios)
+
                       
