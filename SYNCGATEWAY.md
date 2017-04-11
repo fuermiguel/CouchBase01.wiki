@@ -49,6 +49,7 @@ Lo iniciamos desde el panel de servicios de windows.
 </div>
 
 **Nota**: No añadir, modificar o borrar datos en el bucket desde el Couchserver, o podria llevar a error al Sync Gateway. Para modificar documentos, se recomienda usar la API REST de Sync Gateway.
+Para evitar problemas deben se abiertos los siguientes puertos de Couchbase Server:8091, 8092, 9093, 11207, 11210, 11211, 18091, 18092, 18093. Comprobar el cortafuegos.
 
 Referencias:
 
