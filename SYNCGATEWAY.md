@@ -48,6 +48,8 @@ Lo iniciamos desde el panel de servicios de windows.
 </pre>
 </div>
 
+**Nota**: No añadir, modificar o borrar datos en el bucket desde el Couchserver, o podria llevar a error al Sync Gateway. Para modificar documentos, se recomienda usar la API REST de Sync Gateway.
+
 Referencias:
 
                       
