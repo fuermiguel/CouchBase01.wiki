@@ -65,6 +65,7 @@ En Sync Gateway el archivo de configuración es un archivo JSON que define su co
 Tienen un sintaxis no estandar JSON. 
     
     <div>
+<pre>
 {
   "interface": ":4984",        // Begin server configuration
   "adminInterface": ":4985",
@@ -77,6 +78,7 @@ Tienen un sintaxis no estandar JSON.
     }
   }
 }
+</pre>
 </div>
 Referencias:
 
