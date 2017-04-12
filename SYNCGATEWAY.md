@@ -95,6 +95,30 @@ Las diferentes secciones a configurar son:
     -  Webhook event handler
     -  Configuración cache
 
+### Acediendo y modificando bucket de Sync Gateway
+
+Sync Gateway es similar a un servidor de aplicaciones en que se considera el propietario de su bucket y almacena los datos en el bucket usando su propio esquema. Aunque los documentos en el contenedor son documentos JSON normales, Sync Gateway agrega y mantiene sus propios metadatos para rastrear su estado de sincronización y el historial de revisiones.**No añadir, modificar datos en el bucket** usando la API Couchbase o el admin UI, sino Sync Gateway se confundirá. Para modificar documentos usar la API REST de Sync Gateway.
+
+## Administrando las API REST
+
+Sync Gateway nos provee de las siguientes APIs REST:
+
+-  La API REST pública, que es usada para la replicación del cliente. El **puerto** por defecto es el **4984**.
+-  La API REST de administración, que es usada para adminitrar las cuentas y roles de los usuarios. S puede usar tamnbién para mirar el contenido de base de datos en modo superusuario. el **puerto** por defecto es el **4985**. Este puerto solo es accesible delde el localhost por motivos de seguridad.
+
+##  Manejando la API Access
+
+Se accede a las APIs en diferentes puertos TCP, lo que facilita la exposición de la API REST pública en el puerto 4984 a los puntos finales mientras mantiene la API Admin REST en el puerto 4985 protegida detrás del firewall.
+
+Si desea cambiar los puertos, puede hacerlo en el archivo de configuración.
+
+-  Para cambiar el puerto de la API REST pública, establezca la propiedad <code>iterfaz</code> en el archivo de configuración.
+
+-  Para cambiar el puerto Admin REST API, establezca la propiedad <code>adminInterface</code> en el archivo de configuración.
+
+El valor de la propiedad es una cadena que consta de dos puntos seguido de un número de puerto (por ejemplo,: 4985). También puede añadir un nombre de host o una dirección IP numérica antes de los dos puntos para enlazar sólo a la interfaz de red con esa dirección.
+
+Como un caso especial útil, la dirección IP 127.0.0.1 se enlaza a la interfaz de bucle invertido, haciendo que el puerto sea inaccesible desde cualquier otro host. Esta es la configuración predeterminada para la interfaz de administración.
 
 Referencias:
 
@@ -103,5 +127,7 @@ Referencias:
 [https://developer.couchbase.com/documentation/mobile/1.4/installation/sync-gateway/index.html?language=ios](https://developer.couchbase.com/documentation/mobile/1.4/installation/sync-gateway/index.html?language=ios)
 
 [https://developer.couchbase.com/documentation/mobile/1.2/develop/guides/sync-gateway/configuring-sync-gateway/config-properties/index.html](https://developer.couchbase.com/documentation/mobile/1.2/develop/guides/sync-gateway/configuring-sync-gateway/config-properties/index.html)
+
+[https://developer.couchbase.com/documentation/mobile/1.2/develop/guides/sync-gateway/administering-sync-gateway/administering-the-rest-apis/index.html](https://developer.couchbase.com/documentation/mobile/1.2/develop/guides/sync-gateway/administering-sync-gateway/administering-the-rest-apis/index.html)
 
                       
