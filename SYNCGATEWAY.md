@@ -81,18 +81,26 @@ Tienen un sintaxis no estandar JSON.
 </pre>
 </div>
 
+Las diferentes secciones a configurar son:
+
+-  Configuración del servidor
+-  Log Keys
+-  Configuración base de datos
+-  Configuración de la Autentificación
+    -  Configuración de Facebook
+    -  Configuración Mozilla Persona
+    -  Configuarción CORS
+-  Configuración Webhook
+    -  Event handling
+    -  Webhook event handler
+    -  Configuración cache
+
+
+
 Configuración del servidor:
 Las propiedades del configuración del servidor son a nivel de root:
 
-<div>
-<pre>
-{
-    "interface":":4984",        // Begin server configuration
-    "adminInterface":":4985",
-    "log":["REST"]
-}
-</pre>
-</div>
+
 
 
 Referencias:
