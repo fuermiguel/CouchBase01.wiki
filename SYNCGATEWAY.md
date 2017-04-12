@@ -53,7 +53,7 @@ Los archivos de configuración se encuentran ``.
 **Nota**: No añadir, modificar o borrar datos en el bucket desde el Couchserver, o podria llevar a error al Sync Gateway. Para modificar documentos, se recomienda usar la API REST de Sync Gateway.
 Hay que adaptar la configuración del firewall para permitir la conexión a los siguientes puertos: 4369, 8091 al 8094, 9100 al 9105, 9998, 9999, 11209 al 11211, 11214, 11215, 18091 al 18093, y desde 21100 al 21299.
 
-###  Archivo de configuración
+##  Archivo de configuración
 
 Este archivo determina el copmportamiento de Sync Gateway en tiempo de ejecución. Incluye la configuración de la base de datos o conjunto de bases de datos con las que Sync Gateway tiene que interactuar. Todas las propiedades de la configuración tienen valores por defecto.
 
