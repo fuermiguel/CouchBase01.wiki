@@ -96,13 +96,6 @@ Las diferentes secciones a configurar son:
     -  Configuración cache
 
 
-
-Configuración del servidor:
-Las propiedades del configuración del servidor son a nivel de root:
-
-
-
-
 Referencias:
 
 [https://www.couchbase.com/downloads#couchbase-mobile](https://www.couchbase.com/downloads#couchbase-mobile)
