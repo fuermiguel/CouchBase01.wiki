@@ -30,7 +30,7 @@ Lo iniciamos desde el panel de servicios de windows.
 -  Descargar e instalar Couchbae Server.
 -  Abrir la consola de Couchbase Server en http://localhost:8091.
 -  En la barra de herramientas seleccionar la pestaña **Data Buckets** y pulsar el botón **Create New Data Bucket**.
--  Creamos un nuevo Data Bucket.
+-  Creamos un nuevo Data Bucket. Lo llamamos sync_gateway que es el que usa por defecto Sync Gateway. Si se especifica otro nombre, es necesario especificarlo en el archivo de configuración o via linea de comandos.
 -  Especificamos los datos de configuración.
 
     <div>
@@ -53,6 +53,31 @@ Los archivos de configuración se encuentran ``.
 **Nota**: No añadir, modificar o borrar datos en el bucket desde el Couchserver, o podria llevar a error al Sync Gateway. Para modificar documentos, se recomienda usar la API REST de Sync Gateway.
 Hay que adaptar la configuración del firewall para permitir la conexión a los siguientes puertos: 4369, 8091 al 8094, 9100 al 9105, 9998, 9999, 11209 al 11211, 11214, 11215, 18091 al 18093, y desde 21100 al 21299.
 
+###  Arcivo de configuración
+
+Este archivo determina el copmportamiento de Sync Gateway en tiempo de ejecución. Incluye la configuración de la base de datos o conjunto de bases de datos con las que Sync Gateway tiene que interactuar. Todas las propiedades de la configuración tienen valores por defecto.
+
+Cuando se especifica una archivo de configuración, se hace de la siguiente manera:
+
+    sync_gateway [configuration file]
+
+En Sync Gateway el archivo de configuración es un archivo JSON que define su comportamiento en tiempo de ejecución. Las propiedades de la configuración no distinguen entre mayusculas y minusculas. 
+Tienen un sintaxis no estandar JSON. 
+    
+    <div>
+{
+  "interface": ":4984",        // Begin server configuration
+  "adminInterface": ":4985",
+  "log": ["REST"],
+  "databases": {               // Begin database configuration
+    "sync_gateway": {
+    "server": "http://localhost:8091",
+    "bucket": "sync_gateway",
+    "sync": `function(doc) {channel(doc.channels);}`
+    }
+  }
+}
+</div>
 Referencias:
 
 [https://www.couchbase.com/downloads#couchbase-mobile](https://www.couchbase.com/downloads#couchbase-mobile)
