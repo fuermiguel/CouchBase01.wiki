@@ -25,7 +25,7 @@ Cuando la instalación se completa sync gateway se instala como un servicio pero
 
 Lo iniciamos desde el panel de servicios de windows.
 
-###  Como conectar Sync Gateway al Couchbase Server
+##  Como conectar Sync Gateway al Couchbase Server
 
 -  Descargar e instalar Couchbae Server.
 -  Abrir la consola de Couchbase Server en http://localhost:8091.
