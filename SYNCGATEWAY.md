@@ -64,7 +64,7 @@ Cuando se especifica una archivo de configuración, se hace de la siguiente mane
 En Sync Gateway el archivo de configuración es un archivo JSON que define su comportamiento en tiempo de ejecución. Las propiedades de la configuración no distinguen entre mayusculas y minusculas. 
 Tienen un sintaxis no estandar JSON. 
     
-    <div>
+<div>
 <pre>
 {
   "interface": ":4984",        // Begin server configuration
