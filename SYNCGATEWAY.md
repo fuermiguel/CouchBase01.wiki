@@ -80,10 +80,27 @@ Tienen un sintaxis no estandar JSON.
 }
 </pre>
 </div>
+
+Configuración del servidor:
+Las propiedades del configuración del servidor son a nivel de root:
+
+<div>
+<pre>
+{
+    "interface":":4984",        // Begin server configuration
+    "adminInterface":":4985",
+    "log":["REST"]
+}
+</pre>
+</div>
+
+
 Referencias:
 
 [https://www.couchbase.com/downloads#couchbase-mobile](https://www.couchbase.com/downloads#couchbase-mobile)
 
 [https://developer.couchbase.com/documentation/mobile/1.4/installation/sync-gateway/index.html?language=ios](https://developer.couchbase.com/documentation/mobile/1.4/installation/sync-gateway/index.html?language=ios)
+
+[https://developer.couchbase.com/documentation/mobile/1.2/develop/guides/sync-gateway/configuring-sync-gateway/config-properties/index.html](https://developer.couchbase.com/documentation/mobile/1.2/develop/guides/sync-gateway/configuring-sync-gateway/config-properties/index.html)
 
                       
