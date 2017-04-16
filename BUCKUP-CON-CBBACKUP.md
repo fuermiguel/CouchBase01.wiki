@@ -13,7 +13,7 @@ Argumentos options:
 -  --single-node
 -  --bucket-source or -b
 
-<div>
+    <div>
     couchstore-files:///opt/couchbase/var/lib/couchbase/data/default
 </div>
 
