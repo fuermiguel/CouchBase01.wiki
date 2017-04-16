@@ -20,7 +20,9 @@ Argumentos source:
 -  Referencia al directorio local
 -  Referencia al nodo el cluster
 
-    http://HOST:8091
+    <div>
+<pre>
+http://HOST:8091
 
 // For distinction you can use the couchbase protocol prefix:
     couchbase://HOST:8091
@@ -31,6 +33,8 @@ If you have named data buckets (other than the default bucket) that you want to 
 specify an administrative name and password for the bucket:
 
     couchbase://Administrator:password@HOST:8091 
+<pre>
+</div>
 
 Referencias:
 
