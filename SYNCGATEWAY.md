@@ -143,4 +143,6 @@ Referencias:
 
 [https://developer.couchbase.com/documentation/mobile/1.2/develop/guides/sync-gateway/administering-sync-gateway/administering-the-rest-apis/index.html](https://developer.couchbase.com/documentation/mobile/1.2/develop/guides/sync-gateway/administering-sync-gateway/administering-the-rest-apis/index.html)
 
+[http://labs.couchbase.com/couchbase-mobile-portal/develop/training/build-first-android-app/add-sync-gateway.xml/index.html](http://labs.couchbase.com/couchbase-mobile-portal/develop/training/build-first-android-app/add-sync-gateway.xml/index.html)
+
                       
