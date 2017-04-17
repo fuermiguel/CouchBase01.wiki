@@ -133,6 +133,53 @@ Para incorporar caracteristicas de replicación, primero necesitamos configurar 
 
     <uses-permission  android:name="android.permission.INTERNET"/>
 
+Tenemos que crear una URL de sincronismo para que sea usada por la API de Couchbase Lite. Tipo http://10.0.2.2:4984/nombre_base_de_datos
+
+Ambas replicaciones PUSH y PULL necesitan esta URL de sincronización, Por lo que podemos hacer un método tipo factory que se encarge de crearla.
+
+<pre>
+ private URL createSyncURL(boolean isEncrypted){
+    URL syncURL = null;
+    String host = "https://10.0.2.2";
+    String port = "4984";
+    String dbName = "couchbaseevents";
+    try {
+        syncURL = new URL(host + ":" + port + "/" + dbName);
+    } catch (MalformedURLException me) {
+        me.printStackTrace();
+    }
+    return syncURL;
+ }
+</pre>
+
+El método de replicación continua podría quedar como esto:
+
+<pre>
+ private void startReplications() throws CouchbaseLiteException {
+    Replication pull = this.getDatabaseInstance().createPullReplication(this.createSyncURL(false));
+    Replication push = this.getDatabaseInstance().createPushReplication(this.createSyncURL(false));
+    pull.setContinuous(true);
+    push.setContinuous(true);
+    pull.start();
+    push.start();
+ }
+</pre>
+
+##  Añadiendo autorizaciones a Sync Gateway
+
+Muchos casos de uso requieren de una politica de autorización para la replicación de los datos. Sync Gateway nos provee de un mecanismo para hacerlo.
+
+-  Podemos añadir una capa e seguridad al syncGateway,tanto en la capa de servidor como dentro de nuestro código.
+-  Con el fin de lograr esto, tenemos que tomar una serie de pasos, comenzando con la detención del Sync Gateway server.
+-  Entonces necesitamos configurar nuestra seguridad. Buscar el archivo config.json y modificar dentro del campo users en el usuario GUEST poner la clave "disable" a true. Al hacer esto obligamos a autenticarnos.
+
+
+
+
+
+     
+     
+
 Referencias:
 
 [https://www.couchbase.com/downloads#couchbase-mobile](https://www.couchbase.com/downloads#couchbase-mobile)
