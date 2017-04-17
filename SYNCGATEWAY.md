@@ -140,6 +140,7 @@ Ambas replicaciones PUSH y PULL necesitan esta URL de sincronización, Por lo qu
 <pre>
  private URL createSyncURL(boolean isEncrypted){
     URL syncURL = null;
+    //el 10.0.2.2 es la dirección que usa el emulador para acceder a localhost.
     String host = "https://10.0.2.2";
     String port = "4984";
     String dbName = "couchbaseevents";
