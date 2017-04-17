@@ -120,6 +120,19 @@ El valor de la propiedad es una cadena que consta de dos puntos seguido de un n�
 
 Como un caso especial útil, la dirección IP 127.0.0.1 se enlaza a la interfaz de bucle invertido, haciendo que el puerto sea inaccesible desde cualquier otro host. Esta es la configuración predeterminada para la interfaz de administración.
 
+##  Bi-Direccional replicación de datos(Push and Pull)
+
+Podemos replicar datos a lños dispositovos moviles usando PULL o replicar datos a la nube usando PUSH. LA lógica de replicación de datos tiene ciertas consideraciones:
+
+-  La replicación puede estar basada en invocación desde un método donde sucede **una sola vez**, o puede ser **continua**. Si es continua se genera un hilo independiente para invocar continuamente al método de replicación.
+
+-  La repliación **PUSH** sucede desde el dispositivo movil al servidor Couchbase. Couchbase Lite en el dispositivo movil señala nuevos datos o cambios en los documentos existentes para ser replicados al SyncGateway.
+-  La repliación **PULL** sucede desde el Couchbase Server al dispositivo movil. Sync Gateway tiene listeners avanzados que están observando cambios en el Couchbase Server y tras los cambios replicará datos al Sync Gateway. 
+
+Para incorporar caracteristicas de replicación, primero necesitamos configurar android correctamente en el AndroidManifiest.xml
+
+<code><uses-permission  android:name="android.permission.INTERNET"/></code> 
+
 Referencias:
 
 [https://www.couchbase.com/downloads#couchbase-mobile](https://www.couchbase.com/downloads#couchbase-mobile)
