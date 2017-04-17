@@ -131,7 +131,7 @@ Podemos replicar datos a lños dispositovos moviles usando PULL o replicar datos
 
 Para incorporar caracteristicas de replicación, primero necesitamos configurar android correctamente en el AndroidManifiest.xml
 
-<code><uses-permission  android:name="android.permission.INTERNET"/></code> 
+    <uses-permission  android:name="android.permission.INTERNET"/>
 
 Referencias:
 
