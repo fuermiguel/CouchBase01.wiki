@@ -1,7 +1,7 @@
 ## DATABASE
 
 Una Database es un container y espacio de nombres para documentos. Las bases de datos son representadas con la clase **Database** .
-La mayoría de las aplicaciones solo necesitan una base de datos, pero se puede usar **Manager** para crear tantas como se necesiten. Multiples bases de datos son independientes unas de otras. Si la palicación a desarrollar soporta multiples usuarios, cada uno con su propio conteniso y configuraciones, entonces debería considerarse usar una base de datos para cada uno. Usualmente la mejor practica es usar una única base de datos.
+La mayoría de las aplicaciones solo necesitan una base de datos, pero se puede usar **Manager** para crear tantas como se necesiten. Multiples bases de datos son independientes unas de otras. Si la aplicación a desarrollar soporta multiples usuarios, cada uno con su propio conteniso y configuraciones, entonces debería considerarse usar una base de datos para cada uno. Usualmente la mejor practica es usar una única base de datos.
 
 Una base de datos tiene los siguientes elementos:
 
