@@ -6,13 +6,15 @@ El servidor Couchbase tiene una verdadera arquitectura de nada compartido(Shared
 
 ![https://github.com/fuermiguel/Imagenes/blob/master/cluster.PNG](https://github.com/fuermiguel/Imagenes/blob/master/cluster.PNG)
 
-Podemos almacenar documentos JSON o datos binarios en el Couchbase Server. Los documentos son uniformemente distribuidos a través del cluster y los datos lmacenados en container llamados **buckets**. Los buckets nos dan grupos lógicos de recursos físicos dentro del cluster. Por ejemplo, cuando creamos un bucket en Couchbase, podemos asignar una cierta cantidad de RAM para caché de datos y configurar el número de replicas.
+Podemos almacenar documentos JSON o datos binarios en el Couchbase Server. Los documentos son uniformemente distribuidos a través del cluster y los datos almacenados en container llamados **buckets**. Los buckets nos dan grupos lógicos de recursos físicos dentro del cluster. Por ejemplo, cuando creamos un bucket en Couchbase, podemos asignar una cierta cantidad de RAM para caché de datos y configurar el número de replicas.
 
 Por diseño, cada bucket está dividido en 1024 particiones logicas llamadas **vBuckets**, estas particiones son usadas para distribuir la información de manera eficiente a través del cluster. Las particiones se asignan a servidores a través del clúster y esta asignación se almacena en una estructura de búsqueda denominada **cluster map**. A cada document ID se le aplica un afunción hash y se obtiene un identificador de un vBucket que a su vez está relacionado con un servidor donde se almacenará el documento. Cuando consultemos algo se seguirá la misma operación(hash-documentID) para saber en que servidor está.
 
 
 
 ![https://github.com/fuermiguel/Imagenes/blob/master/documnet_id.PNG](https://github.com/fuermiguel/Imagenes/blob/master/documnet_id.PNG)
+
+Se puede replicar un bucket hasta tres veces dentro de un cluster. Debido a que Couchbase Server separa los buckets en particiones, un servidor maneja solo un subconjunto de particiones activas y replicas. Esto significa que en un momento dado, para una partición, solo una copia puede estar activa. Si esta falla, el cluster hace que una partición replica se active, asegurando que la aplicación acceda a los datos.
 
 ##  Usando Couchbase
 
