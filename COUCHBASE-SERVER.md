@@ -8,7 +8,9 @@ El servidor Couchbase tiene una verdadera arquitectura de nada compartido(Shared
 
 Podemos almacenar documentos JSON o datos binarios en el Couchbase Server. Los documentos son uniformemente distribuidos a través del cluster y los datos lmacenados en container llamados **buckets**. Los buckets nos dan grupos lógicos de recursos físicos dentro del cluster. Por ejemplo, cuando creamos un bucket en Couchbase, podemos asignar una cierta cantidad de RAM para caché de datos y configurar el número de replicas.
 
-Por diseño, cada bucket está dividido en 1024 particiones logicas llamadas vBuckets. Las particiones se asignan a servidores a través del clúster y esta asignación se almacena en una estructura de búsqueda denominada **cluster map**. Las aplicaciones pueden utilizar clientes inteligentes de Couchbase para interactuar con el servidor. Los clientes inteligentes aplican la función hash al **document ID**, que se asigna por la aplicación a cada documento añadido a Couchbase. Como se muestra en la Figura, el cliente aplica una función hash(CRC32) a cada documento que deba almacenarse en Couchbase, y el documento se envía al servidor donde debe residir.
+Por diseño, cada bucket está dividido en 1024 particiones logicas llamadas **vBuckets**, estas particiones son usadas para distribuir la información de manera eficiente a través del cluster. Las particiones se asignan a servidores a través del clúster y esta asignación se almacena en una estructura de búsqueda denominada **cluster map**. A cada document ID se le aplica un afunción hash y se obtiene un identificador de un vBucket que a su vez está relacionado con un servidor donde se almacenará el documento. Cuando consultemos algo se seguirá la misma operación(hash-documentID) para saber en que servidor está.
+
+
 
 ![https://github.com/fuermiguel/Imagenes/blob/master/documnet_id.PNG](https://github.com/fuermiguel/Imagenes/blob/master/documnet_id.PNG)
 
