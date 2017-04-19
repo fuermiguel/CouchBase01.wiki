@@ -198,6 +198,32 @@ Hay un nombre de channel especial * que se trata como comodín:
 -  Un usuario/role con acceso a * puede leer cualquier documento de la base de datos.
 -  Una petición del cliente para sincronizar con * significa recibir documentos en todos los canales disponibles para el usuario (lo cual es lo mismo que no especificar ninguno).
 
+##  Desarrollando Channels
+
+###  Usando propiedad channels
+
+Añadiendo una propiedad `channels` a cada docuemnto es la manera más facil de maper documentos a channels. La propiedad `channels`es un array de Strings que contiene los nombres de los channels a los que pertenece el documento. Si no se incluye la propiedad `channels` en un documento, el documento no aparecerá en ningún channel.
+
+###  Usando la función sync
+
+Crear una función sync es la manera más flexible de mapear documentos a channels. Una `función sync` es una función javaScript que toma el cuerpo del documento como entrada y basandose en el contenido, decide que channels se asignan al documento. La función sync debe retornar el mismo resultado cada vez que es llamada con la misma entrada.
+
+Hay que especificar la funcion sync en el archivo de configuración de la base de datos. Cada función sync se aplica a una base de datos.
+
+Para añadir el docuemnto actual a un channel, la función sync llama a una función especial `channel`, la cual toma uno o más nombres de channels(o un array de nombres de channels) como argumentos. Por conveniencia, `channels` ignora los valores de los argumentos `null`o `undefined`. 
+
+Definiendo una función sync que sobrescribe el mecanismo de mapeo por defecto(La propiedad `channels`del docuemnto es ignorada). El mecanismo por defecto es equivalente a la siguiente función sync:
+
+<pre>
+ function (doc) {
+ channel (doc.channels);
+ }
+</pre>
+
+
+
+
+
 
 
 
