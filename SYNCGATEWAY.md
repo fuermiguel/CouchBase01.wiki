@@ -202,7 +202,7 @@ Hay un nombre de channel especial * que se trata como comodín:
 
 ###  Usando propiedad channels
 
-Añadiendo una propiedad `channels` a cada docuemnto es la manera más facil de maper documentos a channels. La propiedad `channels`es un array de Strings que contiene los nombres de los channels a los que pertenece el documento. Si no se incluye la propiedad `channels` en un documento, el documento no aparecerá en ningún channel.
+Añadiendo una propiedad `channels` a cada documento es la manera más facil de mapear documentos a channels. La propiedad `channels`es un array de Strings que contiene los nombres de los channels a los que pertenece el documento. Si no se incluye la propiedad `channels` en un documento, el documento no aparecerá en ningún channel.
 
 ###  Usando la función sync
 
