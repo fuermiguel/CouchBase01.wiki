@@ -174,6 +174,36 @@ Muchos casos de uso requieren de una politica de autorización para la replicaci
 -  Con el fin de lograr esto, tenemos que tomar una serie de pasos, comenzando con la detención del Sync Gateway server.
 -  Entonces necesitamos configurar nuestra seguridad. Buscar el archivo config.json y modificar dentro del campo users en el usuario GUEST poner la clave "disable" a true. Al hacer esto obligamos a autenticarnos.
 
+##   Data routing con "channels".
+
+Sync Gateway usa channels para hacer más facil compartir la base de datos entre diferentes usuarios y controlar el acceso a la base de datos. Channels son los intermediarios entre documentos y usuarios. Cada documento en la base de datos pertenece a un conjunto de channels, y a cada usuario se le permite acceder a un conjunto de channels. 
+
+Se usarán los channels para:
+
+-  Conjunto de particiones de datos.
+-  Autorizar el acceso de usuarios a documentos.
+-  Minimizar la cantidad de datos necesarias para sincronizar los dispositivos.
+
+Los channels tienen la relación entre usuarios y documentos.
+
+-  Cada documento está asociado a un conjunto de channels. Desde la perspectiva del docuemnto, los channels son como etiquetas que pueden ser usadas para identificar el tipo, propósito y accesibilidad, etc. La función de sincronización definida por la aplicación es responsable de asignar a cada revisión de documento entrante un conjunto de channels a medida que se guarda en la base de datos.
+-  Cada usuario y role tienen un conjunto de channels que tienen permitido leer. Un usuario solo puede leer documentos que están en al menos en uno de los channels de usuario(o en los channels de roles que el usuario tiene). Chanels de acceso User/Role pueden ser asignados directamente a través de la API admin, o víafunción sync cuando el docuemnto es actualizado.
+-  Una replicación "pull" en Couchbase Lite puede opcionalamente especificar desde que channels quiere recibir documentos, sino se especifica ninguno se recibirá de todos los channels a los que el uuario tiene acceso. Las apps pueden usar esta posibilidad para sincronizar con un subconjunto de documentos de la base de datos.
+
+No hay mucho para un canal además de su nombre. Los canales no tienen que estar preconfigurados; Un canal entra en existencia simplemente por ser asignado a un documento o un usuario/rol. Los nombres de los canales son una secuencia de una o más letras (Unicode), dígitos y cualquiera de los caracteres de puntuación - + = / _. @. Los nombres de los canales distinguen entre mayúsculas y minúsculas.
+
+Hay un nombre de channel especial * que se trata como comodín:
+
+-  Un documento marcado con * es legible por cualquier usuario.
+-  Un usuario/role con acceso a * puede leer cualquier documento de la base de datos.
+-  Una petición del cliente para sincronizar con * significa recibir documentos en todos los canales disponibles para el usuario (lo cual es lo mismo que no especificar ninguno).
+
+
+
+
+
+
+
 
 
 
