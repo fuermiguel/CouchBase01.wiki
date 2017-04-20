@@ -99,6 +99,8 @@ Las diferentes secciones a configurar son:
 
 Sync Gateway es similar a un servidor de aplicaciones en que se considera el propietario de su bucket y almacena los datos en el bucket usando su propio esquema. Aunque los documentos en el contenedor son documentos JSON normales, Sync Gateway agrega y mantiene sus propios metadatos para rastrear su estado de sincronización y el historial de revisiones.**No añadir, modificar datos en el bucket** usando la API Couchbase o el admin UI, sino Sync Gateway se confundirá. Para modificar documentos usar la API REST de Sync Gateway.
 
+[API REST](https://developer.couchbase.com/documentation/server/3.x/admin/REST/overview-rest-api.html)
+
 ## Administrando las API REST
 
 Sync Gateway nos provee de las siguientes APIs REST:
