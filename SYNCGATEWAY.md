@@ -104,7 +104,7 @@ Sync Gateway es similar a un servidor de aplicaciones en que se considera el pro
 Sync Gateway nos provee de las siguientes APIs REST:
 
 -  La API REST pública, que es usada para la replicación del cliente. El **puerto** por defecto es el **4984**.
--  La API REST de administración, que es usada para adminitrar las cuentas y roles de los usuarios. S puede usar tamnbién para mirar el contenido de base de datos en modo superusuario. el **puerto** por defecto es el **4985**. Este puerto solo es accesible delde el localhost por motivos de seguridad.
+-  La API REST de administración, que es usada para adminitrar las cuentas y roles de los usuarios. Se puede usar también para mirar el contenido de la base de datos en modo superusuario. el **puerto** por defecto es el **4985**. Este puerto solo es accesible desde el localhost por motivos de seguridad.
 
 ##  Manejando la API Access
 
