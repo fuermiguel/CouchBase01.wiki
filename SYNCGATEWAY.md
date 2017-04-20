@@ -120,6 +120,10 @@ El valor de la propiedad es una cadena que consta de dos puntos seguido de un n�
 
 Como un caso especial útil, la dirección IP 127.0.0.1 se enlaza a la interfaz de bucle invertido, haciendo que el puerto sea inaccesible desde cualquier otro host. Esta es la configuración predeterminada para la interfaz de administración.
 
+## Manejando el acceso como invitado
+
+Sync Gateway no permite el acceso anónimo o invitado por defecto. Un nuevo servidor es accesible a través de la sync API REST solo después de activar el acceso como invitado o creando alguna cuenta de usuario. También se puede editar el archivo de configuración antes de arrancar el servidor usando la Admin REST API.
+
 ##  Bi-Direccional replicación de datos(Push and Pull)
 
 Podemos replicar datos a lños dispositovos moviles usando PULL o replicar datos a la nube usando PUSH. LA lógica de replicación de datos tiene ciertas consideraciones:
@@ -199,7 +203,6 @@ El nombre y paswword añadido es el que será necesario para autentificarse desd
 </pre>
 
 
-
 ##   Data routing con "channels".
 
 Sync Gateway usa channels para hacer más facil compartir la base de datos entre diferentes usuarios y controlar el acceso a la base de datos. Channels son los intermediarios entre documentos y usuarios. Cada documento en la base de datos pertenece a un conjunto de channels, y a cada usuario se le permite acceder a un conjunto de channels. 
@@ -246,6 +249,21 @@ Definiendo una función sync que sobrescribe el mecanismo de mapeo por defecto(L
  }
 </pre>
 
+##  Replicando channels a Couchbase Lite
+
+Si Couchbase Lite no especifica ningún canal para replicar, obtiene todos los canales a los que tiene acceso su cuenta de usuario. Debido a este comportamiento, la mayoría de las aplicaciones no tienen que especificar un filtro de canales, sino que sólo pueden realizar la configuración sync por defecto predeterminada en la URL de la base de datos Sync Gateway sin filtro en el orden a replicar los canales de interés.
+
+Para replicar channels en Coucbase Lite, se configurará la replicación usando un filtro llamado `sync_gateway/bychannel` con un parámetro para el filtro llamado 'channels`. El valor de el parámetro `channels`es una lista separada por comas de channels a usar. La replicación de Sync Gateway ahora sólo pull documentos etiquetados con esos channels.
+
+Un documento puede ser eliminado de un channel sin ser eliminado. Por ejemplo, esto puede ocurrir cuando una nueva revisión no se agrega a uno o más channels en los que estaba la revisión anterior. Los suscriptores (las bases de datos descendentes que se extraen de esta base de datos) deberían saber sobre este cambio, pero no es exactamente lo mismo que una eliminación.
+
+La propiedad _changes de SyncGateway incluye una revisión más de un documento después de que deje de emparejarse con un channel. Agrega una propiedad `removed` a la entrada donde sucede esto.
+
+El efecto en Couchbase Lite es que después de una réplica ve la próxima revisión del documento (la que hace que ya no coincida con el canal). No obtendrá más revisiones hasta la siguiente en que haga que el documento coincida de nuevo.
+
+Este algoritmo garantiza que cualquier vista que se ejecute en Couchbase Lite no incluya una revisión obsoleta. El código de la aplicación debe utilizar vistas para filtrar los resultados en lugar de suponer que todos los documentos de su base de datos local son relevantes.
+
+Si el acceso de un usuario a un channel se revoca o Couchbase Lite detiene la sincronización con un canal, los documentos que ya han sido sincronizados no se eliminan del dispositivo del usuario.
 
 
 
@@ -254,14 +272,6 @@ Definiendo una función sync que sobrescribe el mecanismo de mapeo por defecto(L
 
 
 
-
-
-
-
-
-
-     
-     
 
 Referencias:
 
