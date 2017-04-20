@@ -172,7 +172,33 @@ Muchos casos de uso requieren de una politica de autorización para la replicaci
 
 -  Podemos añadir una capa e seguridad al syncGateway,tanto en la capa de servidor como dentro de nuestro código.
 -  Con el fin de lograr esto, tenemos que tomar una serie de pasos, comenzando con la detención del Sync Gateway server.
--  Entonces necesitamos configurar nuestra seguridad. Buscar el archivo config.json y modificar dentro del campo users en el usuario GUEST poner la clave "disable" a true. Al hacer esto obligamos a autenticarnos.
+-  Entonces necesitamos configurar nuestra seguridad. Buscar el archivo config.json y modificar dentro del campo users en el usuario GUEST poner la clave "disable" a true. Al hacer esto obligamos a autentificarnos.
+
+Podemos usar el interface admin REST de Sync Gateway(puerto 4985) para añadir un usuario. Vamos a hacer esto abriendo el terminla de windows y usando el comando <code>curl</code>
+
+<pre>
+ curl -X POST http://127.0.0.1:4985/couchbaseevents/_user/ \
+ -d '{"name":"couchbase_user", "password":"mobile"}' \
+ -H "Content-Type: application/json"
+</pre>
+
+El nombre y paswword añadido es el que será necesario para autentificarse desde el código de android usando la API `com.couchbase.lite.auth.Authenticator.
+
+<pre>
+ private void startReplications() throws CouchbaseLiteException {
+    Replication pull = this.getDatabaseInstance().createPullReplication(this.createSyncURL(false));
+    Replication push = this.getDatabaseInstance().createPushReplication(this.createSyncURL(false));
+    Authenticator authenticator = AuthenticatorFactory.createBasicAuthenticator("laurent8", "meher056");
+    pull.setAuthenticator(authenticator);
+    push.setAuthenticator(authenticator);
+    pull.setContinuous(true);
+    push.setContinuous(true);
+    pull.start();
+    push.start();
+ }
+</pre>
+
+
 
 ##   Data routing con "channels".
 
