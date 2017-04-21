@@ -204,6 +204,18 @@ El nombre y paswword añadido es el que será necesario para autentificarse desd
  }
 </pre>
 
+##  Función Sync
+
+La **Función Sync** es el nucleo de la API que interactúa con Sync Gateway. Para una aplicación sencilla solo es necesarios escribir el código del lado servidor. Para aplicaciones más complejas sigue siendo un punto de contacto primario para gestionar el enrutamiento de datos y el control de acceso.
+
+La función sync es una función JavaScript cuyo código fuente es almacenado en el archivo e configuración de la base de datos de Sync Gateway. Cada vez que un nuevo documento, revisión o borrado es añadido a la base de datos, la función sync es llamada y se le da la oportunidad de examinar el documento. Puden suceder las siguientes cosas:
+
+-  **Validar el documento:** Si el documento tiene contenido invalido, la función puede lanzar una exepción para rechazarlo. el documento no será añadido a la base  de datos, y Sync Gateway retornará un mensaje de error.
+-  **Cambio de autorización:** La función puede llamar a `requireUser()` o `requireRole()` para especificar que usuario(s) tienen permiso para modificar el documento.Si el usuario que realiza el cambio no está en la lista, una exception es lanzada y el cambio es rechazado con un mensaje de error. De manera similar, `requireChannels`requiere que el usuario que haga el cambio tenga acceso a alguno de los channels listados.
+-  **Asignar el documento a los channels:** Basandose en el contenido del documento, la función sync puede llamar a `channel()` para añadir el documento a uno o más channels. Esto hace que quede accesible a los usuarios que pueden acceder a esos channels y que se sincronice con ellos.
+-  **Conceder a los usuarios acceso a los channels:** Llamando a àccess(user, channel) se concede  acceso a un usuario  a un channel. Esto permite que los documentos actúen como listas de miembros o listas de control de acceso.
+
+[Ejemplo función sync](http://labs.couchbase.com/couchbase-mobile-portal/get-started/what-is-sync-gateway/index.html)
 
 ##   Data routing con "channels".
 
