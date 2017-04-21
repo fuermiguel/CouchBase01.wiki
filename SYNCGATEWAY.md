@@ -140,6 +140,11 @@ La URL para la cuenta de usuario es `/databasename/_user/name`, donde el databas
 -  `password`: En una solicitud PUT o POST, se puede incluir el password con esta propiedad. No es retornado por la solicitud GET.
 -  `roles`: Al igual que la propiedad admin_roles, también incluye funciones a las que el usuario tiene acceso por otros documentos a través de una función sync. Esta es una propiedad derivada y los cambios que se hacen en ella se ignoran. Contiene una matriz de cadenas de nombre de función.
 
+Los roles son denominados colecciones de channels. Una cuenta de usuario puede ser asignada a cero o muchos roles. Un usuario hereda el acceso al channel de todos los roles a los que pertenece. 
+
+Se accede a los roles a través de la API Admin REST de la misma forma que se accede a los usuarios, a través de las URL del formulario `/dbname/_role/name`. Los recursos de rol tienen un subconjunto de las propiedades que los usuarios hacen: nombre, admin_channels, all_channels.
+
+Los roles tienen un espacio de nombres independiente de los usuarios, por lo que es legal tener un usuario y un rol con el mismo nombre.
 
 ##  Bi-Direccional replicación de datos(Push and Pull)
 
