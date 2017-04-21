@@ -211,11 +211,12 @@ Muchos casos de uso requieren de una politica de autorización para la replicaci
     }
   }
  }
+</pre>
 
 El nombre de usuario y password para autentificar a un usuario puede especificarse de dos formas que describimos a continuación.
 
 
-###   Authenticator
+###  Authenticator
 
 El nombre y password añadido es el que será necesario para autentificarse desde el código de android usando la API `com.couchbase.lite.auth.Authenticator.
 
@@ -233,7 +234,7 @@ El nombre y password añadido es el que será necesario para autentificarse desd
  }
 </pre>
 
-###   Replication URL
+###  Replication URL
 
 Con este método, podemos incluir el username y password en la replicación URL con la siguiente sintaxis. `https://username:password@example.com/database.
 
