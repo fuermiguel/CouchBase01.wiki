@@ -126,6 +126,21 @@ Como un caso especial útil, la dirección IP 127.0.0.1 se enlaza a la interfaz 
 
 Sync Gateway no permite el acceso anónimo o invitado por defecto. Un nuevo servidor es accesible a través de la sync API REST solo después de activar el acceso como invitado o creando alguna cuenta de usuario. También se puede editar el archivo de configuración antes de arrancar el servidor usando la Admin REST API.
 
+## Autorizando usuarios
+
+Se pueden autorizar usuarios y controlar sus accesos a la base de datos, creando cuentas de usuario y asignando roles a los usuarios.
+La URL para la cuenta de usuario es `/databasename/_user/name`, donde el database name es el nombre de la base de datos y el name es el nombre de usuario. 
+
+-  `admin_channels`: Lista e channels a las que el usuario tiene garantizado el acceso por el administrador. El valor es un array de nombres de channels.
+-  `admin_roles` : Los roles con los que el usuario tiene explicitamente garantizado el acceso  a través de la Admin REST API. Contiene un array de nombres.
+-  `all_channels`: Al igual que la propiedad admin_channels, también incluye channels a los que el usuario tiene acceso mediante otros documentos a través de una función sync. Esta es una propiedad derivada y los cambios que se hacen en ella se ignoran.
+-  `disable` : Desactiva el acceso a la cuenta.
+-  `email`: La direción de email del usuario(opcional)
+-  `name`: El nombre de usuario (el mismo nombre utilizado en la ruta URL). Los caracteres válidos para un nombre de usuario son caracteres ASCII alfanuméricos y el carácter de subrayado. La propiedad name se requiere en una solicitud POST. No es necesario incluirlo en una solicitud PUT porque el nombre de usuario se especifica en la URL.
+-  `password`: En una solicitud PUT o POST, se puede incluir el password con esta propiedad. No es retornado por la solicitud GET.
+-  `roles`: Al igual que la propiedad admin_roles, también incluye funciones a las que el usuario tiene acceso por otros documentos a través de una función sync. Esta es una propiedad derivada y los cambios que se hacen en ella se ignoran. Contiene una matriz de cadenas de nombre de función.
+
+
 ##  Bi-Direccional replicación de datos(Push and Pull)
 
 Podemos replicar datos a lños dispositovos moviles usando PULL o replicar datos a la nube usando PUSH. LA lógica de replicación de datos tiene ciertas consideraciones:
