@@ -180,15 +180,24 @@ Muchos casos de uso requieren de una politica de autorización para la replicaci
 -  Con el fin de lograr esto, tenemos que tomar una serie de pasos, comenzando con la detención del Sync Gateway server.
 -  Entonces necesitamos configurar nuestra seguridad. Buscar el archivo config.json y modificar dentro del campo users en el usuario GUEST poner la clave "disable" a true. Al hacer esto obligamos a autentificarnos.
 
-Podemos usar el interface admin REST de Sync Gateway(puerto 4985) para añadir un usuario. Vamos a hacer esto abriendo el terminla de windows y usando el comando <code>curl</code>
-
 <pre>
- curl -X POST http://127.0.0.1:4985/couchbaseevents/_user/ \
- -d '{"name":"couchbase_user", "password":"mobile"}' \
- -H "Content-Type: application/json"
-</pre>
+ {
+  "databases": {
+    "mydatabase": {
+      "users": {
+        "GUEST": {"disabled": true},
+        "john": {"password": "pass"}
+      }
+    }
+  }
+ }
 
-El nombre y paswword añadido es el que será necesario para autentificarse desde el código de android usando la API `com.couchbase.lite.auth.Authenticator.
+El nombre de usuario y password para autentificar a un usuario puede especificarse de dos formas que describimos a continuación.
+
+
+###  Authenticator
+
+El nombre y password añadido es el que será necesario para autentificarse desde el código de android usando la API `com.couchbase.lite.auth.Authenticator.
 
 <pre>
  private void startReplications() throws CouchbaseLiteException {
@@ -203,6 +212,20 @@ El nombre y paswword añadido es el que será necesario para autentificarse desd
     push.start();
  }
 </pre>
+
+### Replication URL
+
+Con este método, podemos incluir el username y password en la replicación URL con la siguiente sintaxis. `https://username:password@example.com/database.
+
+
+Podemos usar el interface admin REST de Sync Gateway(puerto 4985) para añadir un usuario. Vamos a hacer esto abriendo el terminla de windows y usando el comando <code>curl</code>
+
+<pre>
+ curl -X POST http://127.0.0.1:4985/couchbaseevents/_user/ \
+ -d '{"name":"couchbase_user", "password":"mobile"}' \
+ -H "Content-Type: application/json"
+</pre>
+
 
 ##  Función Sync
 
