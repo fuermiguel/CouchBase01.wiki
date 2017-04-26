@@ -36,6 +36,13 @@ Hay dos maneras de afrontar estas relaciones:
 
 El enfoque de documento incrustado reduce la cantidad de trabajo que debe realizar la aplicación para trabajar con los objetos Factura y Proyecto, no hay ninguna consulta adicional necesaria para recuperar la información incrustada.
 
+Hay escenarios donde el enfoque de documentos incrustados no es ideal, incluyendo:
+
+-  Gran número de entidades relacionadas. La incorporación de un gran número de entidades relacionadas produce un documento grande. Esto puede resultar en un manejo más lento del documento, ya que todo el documento necesita ser pasado alrededor al hacer actualizaciones.
+-  Concurrencia. Cuando varios usuarios están trabajando en un solo documento, existe un mayor riesgo de que se introduzcan conflictos. Se pueden usar documentos relacionados para aislar las actualizaciones realizadas por diferentes usuarios.
+
+En nuestro proyecto podemos elegir el **enfoque de documento inscrustado** para la mejora de rendimiento de la aplicación, ya que no tenemos muchas entidades relacionadas y solo vamos a tener un usuario.
+
 Nuestros archivos Json quedarían de la siguiente manera:
 
 Proyecto:
