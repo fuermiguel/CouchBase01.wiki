@@ -34,7 +34,7 @@ Hay dos maneras de afrontar estas relaciones:
 -  Por referencia : colocamos una referencia dentro del documento, al estilo referencial;
 -  Por inclusión : incluimos la información en el documento.
 
-El enfoque de documento incrustado reduce la cantidad de trabajo que debe realizar la aplicación para trabajar con el objeto Cliente, no hay ninguna consulta adicional necesaria para recuperar la información incrustada.
+El enfoque de documento incrustado reduce la cantidad de trabajo que debe realizar la aplicación para trabajar con los objetos Factura y Proyecto, no hay ninguna consulta adicional necesaria para recuperar la información incrustada.
 
 Nuestros archivos Json quedarían de la siguiente manera:
 
